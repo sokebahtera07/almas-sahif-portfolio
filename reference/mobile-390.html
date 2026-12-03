@@ -1,0 +1,475 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Almas Sahif — Web Design &amp; Development (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'canvas': '#0B0C0E',
+            'surface': '#121418',
+            'surface-recessed': '#08090B',
+            'ink-primary': '#F4F5F7',
+            'ink-chrome': '#CACACF',
+            'ink-muted': '#8A8F98',
+            'accent': '#F4F5F7',
+            'on-accent': '#0B0C0E',
+            'hairline': 'rgba(255, 255, 255, 0.10)',
+            'hairline-strong': 'rgba(255, 255, 255, 0.20)',
+          },
+          fontFamily: {
+            'display': ['"Manrope"', 'sans-serif'],
+            'headline': ['"Manrope"', 'sans-serif'],
+            'title': ['"Manrope"', 'sans-serif'],
+            'body': ['"Manrope"', 'sans-serif'],
+            'label': ['"Manrope"', 'sans-serif'],
+            'mono': ['"Geist Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.8px', fontWeight: '600' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '600' }],
+            'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-1.1px', fontWeight: '600' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '600' }],
+            'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+            'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.35px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+          },
+          borderRadius: {
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .clear-glass {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.012) 100%);
+      backdrop-filter: blur(12px) saturate(125%);
+      -webkit-backdrop-filter: blur(12px) saturate(125%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.24), inset 0 0 24px rgba(255, 255, 255, 0.02), 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+    .clear-glass-pill {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+      backdrop-filter: blur(14px) saturate(135%);
+      -webkit-backdrop-filter: blur(14px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28), 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .ambient-grid {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink-primary font-body antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-[884px] flex flex-col relative overflow-x-clip" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Navbar: Floating Clear-Glass Pill -->
+    <header class="sticky top-0 z-50 px-4 pt-4">
+      <div class="px-4 h-14 rounded-full clear-glass-pill flex items-center justify-between gap-3">
+        <a href="#home" class="font-headline text-title-md tracking-tight text-ink-primary shrink-0">
+          ALMAS SAHIF
+        </a>
+
+        <div class="flex items-center gap-2">
+          <a href="https://wa.me/6285713189057?text=Halo%2C%20saya%20tertarik%20untuk%20berkonsultasi%20mengenai%20pembuatan%20website." target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-accent text-on-accent font-label text-label-md">
+            Let&#39;s Work Together
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-hairline-strong text-ink-primary">
+            <span class="material-symbols-outlined text-[18px]">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-drawer" aria-label="Navigasi Mobile" class="hidden mt-2 rounded-xl clear-glass p-4 flex-col gap-2">
+        <a href="#home" class="py-2 font-label text-label-lg text-ink-primary">Home</a>
+        <a href="#services" class="py-2 font-label text-label-lg text-ink-muted">Services</a>
+        <a href="#portfolio" class="py-2 font-label text-label-lg text-ink-muted">Portfolio</a>
+        <a href="#about" class="py-2 font-label text-label-lg text-ink-muted">About</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. Hero -->
+      <section id="home" class="relative overflow-hidden">
+        <div class="pointer-events-none absolute inset-0 ambient-grid opacity-50"></div>
+        <div class="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-[380px] h-[320px] rounded-full opacity-40" style="background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, transparent 70%);"></div>
+
+        <div class="relative z-10 px-5 pt-12 pb-16 flex flex-col gap-6">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">
+            WEB DESIGN &amp; DEVELOPMENT
+          </span>
+
+          <h1 class="font-display text-display-lg-mobile text-ink-chrome text-balance">
+            Tampilkan Bisnis Anda dengan Lebih Meyakinkan.
+          </h1>
+
+          <p class="font-body text-body-md text-ink-muted text-pretty">
+            Saya membantu bisnis dan profesional memiliki website yang memudahkan calon pelanggan mengenal layanan, menemukan informasi, dan menghubungi Anda.
+          </p>
+
+          <div class="flex flex-col gap-3 pt-1">
+            <a href="https://wa.me/6285713189057?text=Halo%2C%20saya%20tertarik%20untuk%20berkonsultasi%20mengenai%20pembuatan%20website." target="_blank" rel="noopener noreferrer" class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-accent text-on-accent font-label text-label-lg">
+              <span>Let&#39;s Work Together</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+            </a>
+
+            <a href="#portfolio" class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full clear-glass-pill text-ink-primary font-label text-label-lg">
+              <span>Lihat Portofolio</span>
+            </a>
+          </div>
+
+          <!-- Clear Glass Composition -->
+          <div class="relative mt-4 flex flex-col gap-3">
+            <div class="pointer-events-none absolute top-4 right-2 w-40 h-40 rounded-full" style="background: radial-gradient(circle, rgba(244,245,247,0.18) 0%, transparent 70%);"></div>
+
+            <div class="clear-glass rounded-xl p-5 flex items-center justify-between gap-3">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-mono text-mono-sm text-ink-muted">ARSITEKTUR</span>
+                <span class="font-title text-title-md text-ink-primary">Kejelasan &amp; Kredibilitas</span>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-ink-chrome" aria-hidden="true">layers</span>
+            </div>
+
+            <div class="clear-glass rounded-xl p-5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-accent"></span>
+                <span class="font-label text-label-md text-ink-primary">Direct WhatsApp Conversion</span>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-ink-chrome" aria-hidden="true">arrow_outward</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Divider -->
+      <div class="px-5 flex items-center gap-3">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-hairline-strong to-hairline"></div>
+        <span class="w-1.5 h-1.5 rotate-45 bg-ink-chrome"></span>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent via-hairline-strong to-hairline"></div>
+      </div>
+
+      <!-- 3. Services -->
+      <section id="services" class="px-5 py-14 flex flex-col gap-8">
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">Services</span>
+          <h2 class="font-headline text-headline-lg-mobile text-ink-chrome text-balance">
+            Tiga Layanan Utama untuk Kehadiran Digital Anda.
+          </h2>
+        </div>
+
+        <div class="flex flex-col divide-y divide-hairline border-y border-hairline">
+          <article class="py-6 flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-ink-muted">01</span>
+            <h3 class="font-title text-title-lg text-ink-primary">Landing Page</h3>
+            <p class="font-body text-body-md text-ink-muted">Website satu halaman untuk memperkenalkan produk, layanan, atau penawaran bisnis.</p>
+          </article>
+          <article class="py-6 flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-ink-muted">02</span>
+            <h3 class="font-title text-title-lg text-ink-primary">Company Profile</h3>
+            <p class="font-body text-body-md text-ink-muted">Website profesional untuk menampilkan profil, layanan, dan informasi perusahaan.</p>
+          </article>
+          <article class="py-6 flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-ink-muted">03</span>
+            <h3 class="font-title text-title-lg text-ink-primary">Personal Website</h3>
+            <p class="font-body text-body-md text-ink-muted">Website untuk membangun identitas digital dan menampilkan profil profesional.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Divider -->
+      <div class="px-5 flex items-center gap-3">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-hairline-strong to-hairline"></div>
+        <span class="w-1.5 h-1.5 rotate-45 bg-ink-chrome"></span>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent via-hairline-strong to-hairline"></div>
+      </div>
+
+      <!-- 4. Why Does a Business Need a Website? -->
+      <section class="px-5 py-14 flex flex-col gap-8">
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">Mengapa Website Penting</span>
+          <h2 class="font-headline text-headline-lg-mobile text-ink-chrome text-balance">
+            Calon Pelanggan Perlu Tahu Lebih Banyak Tentang Bisnis Anda.
+          </h2>
+        </div>
+
+        <div class="flex flex-col divide-y divide-hairline border-y border-hairline">
+          <div class="py-5 flex flex-col gap-1.5">
+            <h3 class="font-title text-title-md text-ink-primary">Membangun Kepercayaan Sejak Awal</h3>
+            <p class="font-body text-body-sm text-ink-muted">Tampilan yang tenang dan tertata menunjukkan keseriusan bisnis Anda.</p>
+          </div>
+          <div class="py-5 flex flex-col gap-1.5">
+            <h3 class="font-title text-title-md text-ink-primary">Informasi Layanan Tersaji Utuh</h3>
+            <p class="font-body text-body-sm text-ink-muted">Profil usaha dan daftar layanan tersusun rapi dalam satu tempat.</p>
+          </div>
+          <div class="py-5 flex flex-col gap-1.5">
+            <h3 class="font-title text-title-md text-ink-primary">Siap Mengarahkan ke WhatsApp</h3>
+            <p class="font-body text-body-sm text-ink-muted">Mengubah pengunjung yang sudah yakin menjadi percakapan nyata.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Divider -->
+      <div class="px-5 flex items-center gap-3">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-hairline-strong to-hairline"></div>
+        <span class="w-1.5 h-1.5 rotate-45 bg-ink-chrome"></span>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent via-hairline-strong to-hairline"></div>
+      </div>
+
+      <!-- 5. Portfolio (ONLY Auralys Beauty Clinic) -->
+      <section id="portfolio" class="px-5 py-14 flex flex-col gap-8">
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">Portfolio</span>
+          <h2 class="font-headline text-headline-lg-mobile text-ink-chrome">
+            Proyek yang Pernah Saya Kerjakan.
+          </h2>
+        </div>
+
+        <article class="flex flex-col gap-6">
+          <img
+            src="../src/assets/images/auralys-beauty-clinic.png"
+            alt="Tangkapan layar landing page Auralys Beauty Clinic"
+            width="1352"
+            height="680"
+            class="block h-auto w-full rounded-xl"
+            loading="lazy"
+            decoding="async"
+          >
+
+          <div class="flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-ink-muted uppercase">Landing Page</span>
+            <h3 class="font-headline text-headline-md text-ink-primary">Auralys Beauty Clinic</h3>
+            <p class="font-body text-body-md text-ink-muted">
+              A self-initiated landing page concept for a beauty clinic, designed to present treatments, services, and business information professionally.
+            </p>
+          </div>
+
+          <a href="https://auralys-beauty-clinic-demo.vercel.app/" target="_blank" rel="noopener noreferrer" class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-accent text-on-accent font-label text-label-lg">
+            <span>Lihat Preview</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+          </a>
+        </article>
+      </section>
+
+      <!-- Divider -->
+      <div class="px-5 flex items-center gap-3">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-hairline-strong to-hairline"></div>
+        <span class="w-1.5 h-1.5 rotate-45 bg-ink-chrome"></span>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent via-hairline-strong to-hairline"></div>
+      </div>
+
+      <!-- 6. About Me -->
+      <section id="about" class="px-5 py-14 flex flex-col gap-8">
+        <div class="clear-glass aspect-square rounded-xl p-2 overflow-hidden">
+          <img src="../src/assets/images/almas-sahif-profile.jpeg" alt="Almas Sahif" class="w-full h-full rounded-lg object-cover object-center">
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">About Me</span>
+          <h2 class="font-headline text-headline-lg-mobile text-ink-chrome">Halo, Saya Almas Sahif.</h2>
+          <p class="font-body text-body-md text-ink-muted">
+            Web Developer independen di Indonesia yang membantu UMKM, klinik kecantikan, lembaga pendidikan, dan profesional memiliki website yang bersih, terstruktur, dan siap konversi.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-hairline flex flex-col gap-3">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">Technical Skills</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full border border-hairline bg-surface font-mono text-mono-sm text-ink-chrome">HTML</span>
+            <span class="px-3 py-1.5 rounded-full border border-hairline bg-surface font-mono text-mono-sm text-ink-chrome">CSS</span>
+            <span class="px-3 py-1.5 rounded-full border border-hairline bg-surface font-mono text-mono-sm text-ink-chrome">JavaScript</span>
+            <span class="px-3 py-1.5 rounded-full border border-hairline bg-surface font-mono text-mono-sm text-ink-chrome">Responsive Web Design</span>
+            <span class="px-3 py-1.5 rounded-full border border-hairline bg-surface font-mono text-mono-sm text-ink-chrome">Git &amp; GitHub</span>
+            <span class="px-3 py-1.5 rounded-full border border-hairline bg-surface font-mono text-mono-sm text-ink-chrome">Vercel</span>
+            <span class="px-3 py-1.5 rounded-full border border-hairline bg-surface font-mono text-mono-sm text-ink-chrome">AI-Assisted Development</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Divider -->
+      <div class="px-5 flex items-center gap-3">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-hairline-strong to-hairline"></div>
+        <span class="w-1.5 h-1.5 rotate-45 bg-ink-chrome"></span>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent via-hairline-strong to-hairline"></div>
+      </div>
+
+      <!-- 7. Workflow -->
+      <section class="px-5 py-14 flex flex-col gap-8">
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">Workflow</span>
+          <h2 class="font-headline text-headline-lg-mobile text-ink-chrome">Alur Pengerjaan Proyek.</h2>
+        </div>
+
+        <ol class="flex flex-col gap-5">
+          <li class="flex items-start gap-4">
+            <span class="w-8 h-8 rounded-full bg-surface border border-hairline-strong flex items-center justify-center font-mono text-mono-sm text-ink-chrome shrink-0">01</span>
+            <div class="flex flex-col gap-1"><h3 class="font-title text-title-md text-ink-primary">Konsultasi</h3><p class="font-body text-body-sm text-ink-muted">Diskusi kebutuhan bisnis via WhatsApp.</p></div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="w-8 h-8 rounded-full bg-surface border border-hairline-strong flex items-center justify-center font-mono text-mono-sm text-ink-chrome shrink-0">02</span>
+            <div class="flex flex-col gap-1"><h3 class="font-title text-title-md text-ink-primary">Perencanaan</h3><p class="font-body text-body-sm text-ink-muted">Penyusunan struktur konten dan visual.</p></div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="w-8 h-8 rounded-full bg-surface border border-hairline-strong flex items-center justify-center font-mono text-mono-sm text-ink-chrome shrink-0">03</span>
+            <div class="flex flex-col gap-1"><h3 class="font-title text-title-md text-ink-primary">Pengembangan</h3><p class="font-body text-body-sm text-ink-muted">Pembangunan website responsif dan cepat.</p></div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="w-8 h-8 rounded-full bg-surface border border-hairline-strong flex items-center justify-center font-mono text-mono-sm text-ink-chrome shrink-0">04</span>
+            <div class="flex flex-col gap-1"><h3 class="font-title text-title-md text-ink-primary">Review dan Revisi</h3><p class="font-body text-body-sm text-ink-muted">Peninjauan bersama dan penyempurnaan.</p></div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="w-8 h-8 rounded-full bg-accent text-on-accent flex items-center justify-center font-mono text-mono-sm shrink-0">05</span>
+            <div class="flex flex-col gap-1"><h3 class="font-title text-title-md text-ink-primary">Publikasi</h3><p class="font-body text-body-sm text-ink-muted">Peluncuran resmi ke domain Anda.</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Divider -->
+      <div class="px-5 flex items-center gap-3">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-hairline-strong to-hairline"></div>
+        <span class="w-1.5 h-1.5 rotate-45 bg-ink-chrome"></span>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent via-hairline-strong to-hairline"></div>
+      </div>
+
+      <!-- 8. FAQ -->
+      <section class="px-5 py-14 flex flex-col gap-8">
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">FAQ</span>
+          <h2 class="font-headline text-headline-lg-mobile text-ink-chrome">Pertanyaan yang Sering Diajukan.</h2>
+        </div>
+
+        <div class="divide-y divide-hairline border-y border-hairline">
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
+              <span class="font-title text-title-md text-ink-primary">Berapa biaya pembuatan website?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-muted group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-3 font-body text-body-sm text-ink-muted">Biaya disesuaikan dengan jenis website dan kebutuhan fitur setelah konsultasi di WhatsApp.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
+              <span class="font-title text-title-md text-ink-primary">Berapa lama waktu pengerjaan?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-muted group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-3 font-body text-body-sm text-ink-muted">Umumnya 1–3 minggu tergantung jumlah halaman dan kesiapan materi.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
+              <span class="font-title text-title-md text-ink-primary">Apakah website sudah mobile-friendly?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-muted group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-3 font-body text-body-sm text-ink-muted">Ya, dirancang responsif untuk smartphone dan desktop.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
+              <span class="font-title text-title-md text-ink-primary">Bagaimana domain dan hosting?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-muted group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-3 font-body text-body-sm text-ink-muted">Saya membantu setup domain dan deployment ke Vercel atau hosting pilihan Anda.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
+              <span class="font-title text-title-md text-ink-primary">Apakah tersedia sesi revisi?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-muted group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-3 font-body text-body-sm text-ink-muted">Tersedia tahap review dan revisi sebelum website dipublikasikan.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
+              <span class="font-title text-title-md text-ink-primary">Bisakah dikembangkan lagi nanti?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-muted group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-3 font-body text-body-sm text-ink-muted">Bisa, struktur kode rapi dan mudah ditambah halaman baru di masa depan.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
+              <span class="font-title text-title-md text-ink-primary">Bagaimana cara memulai proyek?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-muted group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-3 font-body text-body-sm text-ink-muted">Klik tombol Let&#39;s Work Together untuk terhubung langsung ke WhatsApp.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- 9. Closing CTA -->
+      <section class="px-5 py-14">
+        <div class="clear-glass rounded-xl p-7 flex flex-col items-start gap-5">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">Mulai Diskusi</span>
+          <h2 class="font-headline text-headline-lg-mobile text-ink-chrome text-balance">
+            Bisnis Anda Punya Cerita. Saatnya Menampilkannya dengan Lebih Baik.
+          </h2>
+          <p class="font-body text-body-md text-ink-muted">
+            Mari diskusikan kebutuhan website Anda secara langsung melalui WhatsApp.
+          </p>
+          <a href="https://wa.me/6285713189057?text=Halo%2C%20saya%20tertarik%20untuk%20berkonsultasi%20mengenai%20pembuatan%20website." target="_blank" rel="noopener noreferrer" class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-accent text-on-accent font-label text-label-lg">
+            <span>Let&#39;s Work Together</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 10. Footer -->
+    <footer class="bg-surface-recessed border-t border-hairline px-5 py-10 flex flex-col gap-8">
+      <div class="flex flex-col gap-1">
+        <span class="font-headline text-title-md text-ink-primary">ALMAS SAHIF</span>
+        <span class="font-body text-body-sm text-ink-muted">Web Design &amp; Development</span>
+      </div>
+
+      <nav aria-label="Footer Navigation" class="grid grid-cols-2 gap-3">
+        <a href="#home" class="font-label text-label-lg text-ink-muted">Home</a>
+        <a href="#services" class="font-label text-label-lg text-ink-muted">Services</a>
+        <a href="#portfolio" class="font-label text-label-lg text-ink-muted">Portfolio</a>
+        <a href="#about" class="font-label text-label-lg text-ink-muted">About</a>
+      </nav>
+
+      <div class="flex items-center gap-5">
+        <a href="https://id.linkedin.com/in/almas-sahif-751ba7409" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-ink-muted">LinkedIn</a>
+        <a href="https://github.com/sokebahtera07" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-ink-muted">GitHub</a>
+        <a href="https://www.instagram.com/allmassahiff/" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-ink-muted">Instagram</a>
+      </div>
+
+      <div class="pt-5 border-t border-hairline text-ink-muted">
+        <span class="font-body text-body-sm">© 2026 Almas Sahif. All rights reserved.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', !isHidden);
+          drawer.classList.toggle('flex', isHidden);
+          toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
